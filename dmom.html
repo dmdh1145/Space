@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>document.documentElement.classList.add('js');</script>
+    <title>DmOM — DmDh's Space</title>
+    <meta name="description" content="DmOM — a Windows Tor v3 onion service manager. Mine a v3 address, host a static site, and run Tor with Caddy from one window.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="canonical" href="https://dmdh.space/dmom.html">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DmDh's Space">
+    <meta property="og:url" content="https://dmdh.space/dmom.html">
+    <meta property="og:title" content="DmOM — DmDh's Space">
+    <meta property="og:description" content="DmOM — a Windows Tor v3 onion service manager. Mine a v3 address, host a static site, and run Tor with Caddy from one window.">
+    <meta property="og:image" content="https://dmdh.space/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="DmOM">
+
+    <!-- Social -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="DmOM — DmDh's Space">
+    <meta property="twitter:description" content="DmOM — a Windows Tor v3 onion service manager. Mine a v3 address, host a static site, and run Tor with Caddy from one window.">
+    <meta property="twitter:image" content="https://dmdh.space/assets/img/og-image.jpg">
+
+    <link rel="preload" href="assets/css/styles.css" as="style">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="noise-overlay" aria-hidden="true"></div>
+
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"></div>
+
+    <nav aria-label="Main">
+        <a class="nav-logo" href="index.html">DmDh</a>
+        <div class="nav-links">
+            <a href="index.html#projects">Projects</a>
+            <a href="index.html#techstack">Tech Stack</a>
+            <a href="index.html#websites">Websites</a>
+            <a href="index.html#contact">Contact</a>
+        </div>
+        <div class="nav-social">
+            <a href="https://dmdh.me" target="_blank" rel="noopener noreferrer">BLOG</a>
+        </div>
+    </nav>
+
+    <main id="main">
+        <section class="project-detail">
+            <a class="detail-back" href="index.html">&larr; Back to Space</a>
+            <p class="annotation">[ PROJECT ]</p>
+            <div class="detail-head">
+                <h1 class="detail-title">DmOM</h1>
+                <span class="project-status">ACTIVE <span class="status-dot"></span></span>
+            </div>
+            <div class="detail-media">
+                <img src="assets/img/dmom-detail-1280.webp"
+                     srcset="assets/img/dmom-detail-640.webp 640w, assets/img/dmom-detail-1280.webp 1280w"
+                     sizes="(max-width: 672px) calc(100vw - 2rem), 640px"
+                     width="1280" height="720" alt="DmOM" decoding="async" fetchpriority="high">
+            </div>
+            <p class="detail-text">
+                DmOM is a Windows desktop app for running a Tor v3 onion service. It mines a vanity address,
+                validates the identity keys, starts Tor and Caddy, and publishes a static site from a single window.
+                The installer bundles Tor, Caddy and mkp224o, so there is nothing else to set up.
+            </p>
+            <p class="detail-note">
+                Source and releases are on <a href="https://github.com/dmdh1145/DmOM" target="_blank" rel="noopener noreferrer">GitHub</a>.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <span class="footer-copy">&copy; 2026 DmDh ALL RIGHTS RESERVED. EVERLASTING ......</span>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
