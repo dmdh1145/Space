@@ -2,3 +2,6 @@ README.md
 config.json
 wrangler.jsonc
 .gitignore
+.git
+.wrangler
+node_modules
