@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DmOM: onion site in one window</title>
+    <meta name="description" content="DmOM is a Windows app that mines a Tor v3 address, verifies the keys, and publishes a static site with Tor and Caddy from one window.">
+    <meta name="theme-color" content="#0a0a0a">
+    <link rel="canonical" href="https://dmdh.space/dmom">
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/css/dmom-landing.css" as="style">
+    <link rel="stylesheet" href="assets/css/dmom-landing.css">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="DmDh's Space">
+    <meta property="og:url" content="https://dmdh.space/dmom">
+    <meta property="og:title" content="DmOM: onion site in one window">
+    <meta property="og:description" content="A Windows desktop app that mines a Tor v3 address, verifies the keys, and publishes a static site with Tor and Caddy.">
+    <meta property="og:image" content="https://dmdh.space/assets/img/dmom-1280.webp">
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+        <div class="container nav-in">
+            <a class="mark" href="index.html">DmDh<span>Space</span></a>
+            <div class="nav-links">
+                <a href="#how">How it works</a>
+                <a href="#proxy">Proxy</a>
+                <a href="#download">Download</a>
+            </div>
+            <a class="btn btn-small" href="https://github.com/dmdh1145/DmOM" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="hero">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1>An onion site in one window.</h1>
+                    <p class="lead">Mine a v3 address, verify the keys, publish with Tor and Caddy.</p>
+                    <div class="actions">
+                        <a class="btn btn-primary" href="https://github.com/dmdh1145/DmOM/releases/latest" target="_blank" rel="noopener noreferrer">Download for Windows</a>
+                        <a class="btn" href="https://github.com/dmdh1145/DmOM" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                    </div>
+                    <p class="fine">Windows 10 and 11, x64. No admin rights, no separate .NET install.</p>
+                </div>
+                <figure class="hero-shot">
+                    <div class="shot">
+                        <img src="assets/img/dmom-1280.webp"
+                             srcset="assets/img/dmom-640.webp 640w, assets/img/dmom-1280.webp 1280w"
+                             sizes="(max-width: 60rem) calc(100vw - 2.5rem), 56vw"
+                             width="1280" height="720" alt="DmOM dashboard with Tor at 100 percent, Caddy running and the identity verified" fetchpriority="high" decoding="async">
+                    </div>
+                    <figcaption>Running: Tor at 100%, Caddy healthy, the published address matches the identity on disk.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="how">
+            <div class="container">
+                <div class="section-head">
+                    <h2>From folder to onion address.</h2>
+                    <p>Three local pieces, one control window. Nothing listens outside the loopback interface except the onion service Tor itself.</p>
+                </div>
+                <div class="panel">
+                    <div class="flow-wrap">
+                        <svg class="flow" viewBox="0 0 1200 372" role="img" aria-labelledby="dmom-flow-title dmom-flow-desc">
+                            <title id="dmom-flow-title">How DmOM connects a site folder to an onion address</title>
+                            <desc id="dmom-flow-desc">DmOM writes configuration and sends control commands to Tor. A static folder served by Caddy on port 18080 is proxied through Tor as a v3 onion service for the visitor.</desc>
+                            <defs>
+                                <marker id="flow-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-rule-2)"></path>
+                                </marker>
+                                <marker id="flow-arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                    <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--color-accent)"></path>
+                                </marker>
+                            </defs>
+
+                            <!-- connectors first -->
+                            <path class="line" d="M 240 252 H 320" marker-end="url(#flow-arrow)"></path>
+                            <path class="line" d="M 530 252 H 610" marker-end="url(#flow-arrow)"></path>
+                            <path class="line-accent" d="M 820 252 H 900" marker-end="url(#flow-arrow-accent)"></path>
+                            <path class="line" d="M 560 132 V 210" marker-end="url(#flow-arrow)"></path>
+                            <path class="line" d="M 720 132 V 210" marker-end="url(#flow-arrow)"></path>
+
+                            <!-- boxes -->
+                            <rect class="box" x="40" y="210" width="200" height="84" rx="6"></rect>
+                            <text class="flow-label" x="60" y="244">Site folder</text>
+                            <text class="flow-mono" x="60" y="270">index.html and assets</text>
+
+                            <rect class="box" x="320" y="210" width="210" height="84" rx="6"></rect>
+                            <text class="flow-label" x="340" y="244">Caddy</text>
+                            <text class="flow-mono" x="340" y="270">127.0.0.1:18080</text>
+
+                            <rect class="box" x="610" y="210" width="210" height="84" rx="6"></rect>
+                            <text class="flow-label" x="630" y="244">Tor</text>
+                            <text class="flow-mono" x="630" y="270">control 127.0.0.1:19051</text>
+
+                            <rect class="box box-accent" x="900" y="210" width="230" height="84" rx="6"></rect>
+                            <text class="flow-label" x="920" y="244">Visitor</text>
+                            <text class="flow-mono" x="920" y="270">.onion address</text>
+
+                            <rect class="box" x="320" y="40" width="560" height="92" rx="6"></rect>
+                            <text class="flow-label" x="340" y="74">DmOM</text>
+                            <text class="flow-mono" x="340" y="100">mine, verify, write torrc, start and stop</text>
+
+                            <!-- arrow labels on masks -->
+                            <rect x="246" y="238" width="68" height="20" fill="var(--color-paper)"></rect>
+                            <text class="tag" x="252" y="252">files</text>
+                            <rect x="536" y="238" width="66" height="20" fill="var(--color-paper)"></rect>
+                            <text class="tag" x="542" y="252">proxy</text>
+                            <rect x="832" y="238" width="66" height="20" fill="var(--color-paper)"></rect>
+                            <text class="tag" x="838" y="252">onion</text>
+                            <rect x="470" y="164" width="66" height="20" fill="var(--color-paper)"></rect>
+                            <text class="tag" x="476" y="178">config</text>
+                            <rect x="650" y="164" width="66" height="20" fill="var(--color-paper)"></rect>
+                            <text class="tag" x="656" y="178">control</text>
+                        </svg>
+                    </div>
+                    <dl class="facts">
+                        <div><dt>Local web</dt><dd>127.0.0.1:18080</dd></div>
+                        <div><dt>Tor control</dt><dd>127.0.0.1:19051</dd></div>
+                        <div><dt>Site process</dt><dd>127.0.0.1:3111</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </section>
+
+        <section class="section band" id="proxy">
+            <div class="container split">
+                <div class="split-copy">
+                    <h2>Proxy follows Windows.</h2>
+                    <p>DmOM reads the system proxy, probes the port, and writes SOCKS5 or HTTP to torrc. Leave it on System and nothing needs typing.</p>
+                    <div class="tag-row">
+                        <span class="tag">Socks5</span>
+                        <span class="tag">HTTP Connect</span>
+                        <span class="tag">Direct</span>
+                    </div>
+                </div>
+                <figure class="split-shot">
+                    <div class="shot">
+                        <img src="assets/img/dmom-settings-640.webp"
+                             srcset="assets/img/dmom-settings-640.webp 640w, assets/img/dmom-settings-1280.webp 1280w"
+                             sizes="(max-width: 60rem) calc(100vw - 2.5rem), 48vw"
+                             width="1280" height="720" alt="DmOM settings with the system proxy option selected" loading="lazy" decoding="async">
+                    </div>
+                    <figcaption>Settings, Network: ports, proxy mode, and the manual address for the cases System cannot guess.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="film">
+            <div class="container">
+                <div class="section-head">
+                    <h2>Sixty seconds of the workflow.</h2>
+                    <p>Mining, identity checks, settings and the running dashboard, captured from the app on Windows.</p>
+                </div>
+                <div class="video-shell">
+                    <video controls muted loop playsinline preload="metadata" width="1280" height="720" poster="assets/video/dmom-demo-poster.jpg">
+                        <source src="assets/video/dmom-demo-720p.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="video-meta">
+                    <span>DmOM feature film, 64 seconds</span>
+                    <span>Music: House Vibez by Lily J, Mixkit Stock Music Free License</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section band download" id="download">
+            <div class="container download">
+                <div class="section-head">
+                    <h2>Download and start.</h2>
+                    <p>One installer, about 70 MB. It bundles Tor, Caddy and mkp224o; the first launch walks through language, address and site folder.</p>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-primary" href="https://github.com/dmdh1145/DmOM/releases/latest" target="_blank" rel="noopener noreferrer">Download for Windows</a>
+                    <a class="btn" href="https://github.com/dmdh1145/DmOM" target="_blank" rel="noopener noreferrer">Read the source</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="foot-mast">
+                <p class="foot-mark">DmOM</p>
+                <div class="foot-links">
+                    <a href="index.html">Space</a>
+                    <a href="https://github.com/dmdh1145/DmOM" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href="https://github.com/dmdh1145/DmOM/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+                </div>
+            </div>
+            <p class="legal">MIT licensed. Tor, Caddy and mkp224o are bundled under their own licences, listed in the repository. The installer is unsigned, so Windows may show a SmartScreen prompt on first run.</p>
+        </div>
+    </footer>
+</body>
+</html>
